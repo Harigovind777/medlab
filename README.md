@@ -9,7 +9,7 @@ Plain HTML, CSS and JavaScript. No build step, no dependencies, no server code.
 Double-click `index.html`, or serve the folder:
 
 ```bash
-cd /Users/harigovind/Desktop/medlab
+cd ~/Documents/medlab
 python3 -m http.server 8000
 # then open http://localhost:8000
 ```
