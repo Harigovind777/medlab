@@ -1,0 +1,56 @@
+rules_version = '2';
+
+// Medlab customer accounts.
+// users/{uid}            one customer's details (name, phone, hospital, district, email)
+// users/{uid}/quotes/{q} that customer's quote requests
+// Customers can read and write only their own documents. Quote status
+// (received → quoted → closed) is changed by Medlab in the Firebase
+// console, which these rules do not restrict.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isOwner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    function text(v, min, max) {
+      return v is string && v.size() >= min && v.size() <= max;
+    }
+
+    function validProfile(d) {
+      return d.keys().hasAll(['name', 'phone', 'org', 'district', 'email', 'createdAt', 'updatedAt'])
+        && d.keys().hasOnly(['name', 'phone', 'org', 'district', 'email', 'createdAt', 'updatedAt'])
+        && text(d.name, 1, 120)
+        && text(d.phone, 1, 30)
+        && text(d.org, 0, 160)
+        && text(d.district, 0, 60)
+        && d.email == request.auth.token.email
+        && d.updatedAt == request.time;
+    }
+
+    match /users/{uid} {
+      allow read: if isOwner(uid);
+      allow create: if isOwner(uid)
+        && validProfile(request.resource.data)
+        && request.resource.data.createdAt == request.time;
+      allow update: if isOwner(uid)
+        && validProfile(request.resource.data)
+        && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if false;
+
+      match /quotes/{quoteId} {
+        allow read: if isOwner(uid);
+        allow create: if isOwner(uid)
+          && request.auth.token.email_verified == true
+          && request.resource.data.keys().hasAll(['category', 'district', 'message', 'status', 'createdAt'])
+          && request.resource.data.keys().hasOnly(['category', 'district', 'message', 'status', 'createdAt'])
+          && text(request.resource.data.category, 0, 80)
+          && text(request.resource.data.district, 0, 60)
+          && text(request.resource.data.message, 1, 4000)
+          && request.resource.data.status == 'received'
+          && request.resource.data.createdAt == request.time;
+        allow update, delete: if false;
+      }
+    }
+  }
+}

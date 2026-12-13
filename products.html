@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
-<script>document.documentElement.classList.add("js");</script>
+<script>(function(){var d=document.documentElement;d.classList.add("js");var t;try{t=localStorage.getItem("medlab-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";d.setAttribute("data-theme",t)})();</script>
 </head>
 <body>
 
@@ -47,8 +47,18 @@
       <a href="coverage.html">Coverage</a>
       <a href="contact.html">Contact</a>
     </nav>
-    <a class="btn btn--signal header-cta" href="contact.html">Request a quote</a>
-    <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button>
+    <div class="header-tools">
+      <a class="account-link" href="account.html" data-account-link>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.7"/><path d="M4.6 20c1.3-3.6 4.1-5.4 7.4-5.4s6.1 1.8 7.4 5.4"/></svg>
+        <span data-account-label>Sign in</span>
+      </a>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode">
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A7.6 7.6 0 0 1 9.4 4.5a7.6 7.6 0 1 0 10.1 10.1z"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.9"/><path d="M12 2.8v2.1M12 19.1v2.1M5.5 5.5L7 7M17 17l1.5 1.5M2.8 12h2.1M19.1 12h2.1M5.5 18.5L7 17M17 7l1.5-1.5"/></svg>
+      </button>
+      <a class="btn btn--signal header-cta" href="contact.html">Request a quote</a>
+      <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button>
+    </div>
   </div>
 </header>
 
@@ -60,6 +70,7 @@
       <li><a href="products.html" aria-current="page">Products</a></li>
       <li><a href="coverage.html">Coverage</a></li>
       <li><a href="contact.html">Contact</a></li>
+      <li><a href="account.html" data-account-link><span data-account-label>Sign in</span></a></li>
     </ul>
     <a class="btn btn--signal" href="contact.html">Request a quote</a>
   </div>
@@ -495,6 +506,7 @@
           <li><a href="products.html">Products</a></li>
           <li><a href="coverage.html">Coverage</a></li>
           <li><a href="contact.html">Contact</a></li>
+          <li><a href="account.html">Customer account</a></li>
         </ul>
       </div>
       <div>
